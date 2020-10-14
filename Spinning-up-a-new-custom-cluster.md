@@ -19,10 +19,9 @@ nix-shell
 ```
 which will provides the correct environnement for deployment and also cardano-cli bash completion.
 # Generate Genesis and keys
-
-
-# 
-
+```
+create-shelley-genesis-and-keys
+```
 # Deploy locally (libvirtd) or on AWS
 
 ## For AWS deployment
