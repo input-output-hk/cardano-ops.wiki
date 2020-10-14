@@ -66,4 +66,4 @@ Then:
 ```
 ./scripts/create-libvirtd.sh
 ```
-After that, using the `nixops` command directly is enough.
+After that, using the `nixops deploy` command directly is enough (cf. https://nixos.org/nixops/manual/).
