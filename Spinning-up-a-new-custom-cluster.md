@@ -13,4 +13,11 @@ Then customize `globals-<my env>.nix` (at least `environmentName` to match `<my 
 
 # Generate Genesis and keys
 
+# 
+
 # Deploy locally (libvirtd) or on AWS
+
+## For libvirtd deployment:
+
+./scripts/create-libvirtd.sh
+
