@@ -33,7 +33,38 @@ which will provides the correct environnement for deployment and also cardano-cl
 
 ## For libvirtd deployment:
 
+First enable libvirtd for you system. On NixOS:
+```
+{ pkgs, lib, ... }:
+{
+  virtualisation.libvirtd.enable             = true;
+  systemd.services.libvirtd.restartIfChanged = lib.mkForce true;
+  networking.firewall.checkReversePath       = false;
+  environment.systemPackages                 = with pkgs; [ virtmanager ];
+}
+```
+Check that the default pool is available. Under `root` user:
+```
+# virsh pool-list
+ Name                 State      Autostart 
+-------------------------------------------
+ default              active     yes
+```
+If `default` pool is not setup yet, run under `root`:
+```
+# virsh pool-define /dev/stdin <<EOF
+<pool type='dir'>
+  <name>default</name>
+  <target>
+    <path>/var/lib/libvirt/images</path>
+  </target>
+</pool>
+EOF
+# virsh pool-start default
+# virsh pool-autostart default
+```
+Then:
 ```
 ./scripts/create-libvirtd.sh
 ```
-After this using nixops command directly is enough.
+After that, using the `nixops` command directly is enough.
